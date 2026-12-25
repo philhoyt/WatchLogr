@@ -3,7 +3,7 @@
  * Plugin Name:       WatchLogr
  * Plugin URI:        https://github.com/philhoyt/WatchLogr
  * Description:       Log films and TV episodes from the QuickPostr composer with data from TMDB.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.7
  * Requires PHP:      8.1
  * Author:            Phil Hoyt
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WATCHLOGR_VERSION', '0.1.0' );
+define( 'WATCHLOGR_VERSION', '0.1.1' );
 define( 'WATCHLOGR_PLUGIN_FILE', __FILE__ );
 define( 'WATCHLOGR_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WATCHLOGR_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

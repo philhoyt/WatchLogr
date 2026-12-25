@@ -1,6 +1,6 @@
 {
   "name": "watchlogr",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Log films and TV episodes from the QuickPostr composer with data from TMDB.",
   "author": "philhoyt",
   "license": "GPL-2.0-or-later",

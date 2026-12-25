@@ -40,7 +40,8 @@ class Test_Uninstall extends WatchLogr_TestCase {
 	}
 
 	public function test_the_plugin_is_loaded(): void {
-		$this->assertSame( '0.1.0', WATCHLOGR_VERSION );
+		// No literal version: the header check below is what a release must keep true.
+		$this->assertMatchesRegularExpression( '/^\d+\.\d+\.\d+$/', WATCHLOGR_VERSION );
 		$this->assertStringContainsString( 'Version:           ' . WATCHLOGR_VERSION, file_get_contents( WATCHLOGR_PLUGIN_FILE ) );
 	}
 

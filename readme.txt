@@ -4,7 +4,7 @@ Tags: movies, tv, tmdb, watch log, quickpostr
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,9 @@ In the `watchlogr_tmdb_token` option, or in the `WATCHLOGR_TMDB_TOKEN` constant 
 Terms, meta and posters stay. Define `WATCHLOGR_REMOVE_DATA` as true in wp-config.php before deleting the plugin to remove them.
 
 == Changelog ==
+
+= 0.1.1 =
+* Add: The Watched chip has a translatable name in QuickPostr's Chip Order setting (QuickPostr 0.24.0 or later).
 
 = 0.1.0 =
 * Add: Watched chip in the QuickPostr composer. Search TMDB, pick a film or a show, and optionally a season and an episode.
