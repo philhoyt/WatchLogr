@@ -48,6 +48,11 @@ class Poster {
 	private const TIMEOUT = 15;
 
 	/**
+	 * Blocks that mean the post carries the author's own media.
+	 */
+	private const OWN_MEDIA_BLOCKS = array( 'core/image', 'core/gallery', 'core/video' );
+
+	/**
 	 * Attachment meta marking a poster WatchLogr saved, holding the term ID.
 	 */
 	public const ATTACHMENT_FLAG = '_watchlogr_poster';
@@ -73,10 +78,40 @@ class Poster {
 			}
 		}
 
-		// The author's own photo always wins.
-		if ( $existing > 0 && ! has_post_thumbnail( $post_id ) ) {
+		if ( $existing > 0 && self::wants_featured_image( $post_id, $existing ) ) {
 			set_post_thumbnail( $post_id, $existing );
 		}
+	}
+
+	/**
+	 * Whether the poster should become the post's featured image.
+	 *
+	 * The author's own media always wins. That is a featured image already
+	 * set, and also an image, gallery or video in the content: QuickPostr
+	 * puts a photo post's photos there and sets no featured image, so a
+	 * poster added on top would be shown ahead of the author's own picture.
+	 *
+	 * @param int $post_id   The post being logged.
+	 * @param int $poster_id The poster attachment.
+	 * @return bool
+	 */
+	private static function wants_featured_image( int $post_id, int $poster_id ): bool {
+		$wanted = ! has_post_thumbnail( $post_id );
+
+		foreach ( self::OWN_MEDIA_BLOCKS as $block ) {
+			$wanted = $wanted && ! has_block( $block, $post_id );
+		}
+
+		/**
+		 * Filters whether a title's poster becomes the featured image of a post that logs it.
+		 *
+		 * @since 0.1.0
+		 *
+		 * @param bool $wanted    False when the post has a featured image or its own image, gallery or video.
+		 * @param int  $post_id   The post being logged.
+		 * @param int  $poster_id The poster attachment.
+		 */
+		return (bool) apply_filters( 'watchlogr_set_featured_image', $wanted, $post_id, $poster_id );
 	}
 
 	/**

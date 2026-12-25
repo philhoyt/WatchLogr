@@ -14,7 +14,7 @@ Log films and TV episodes from the QuickPostr composer with data from TMDB.
 
 WatchLogr adds a "Watched" chip to the QuickPostr composer. Search TMDB, pick a film or a show, optionally a season and an episode, and post.
 
-Each film or show becomes one term in the Watched titles taxonomy. Season and episode are stored as post meta. The poster is saved to your media library once per title and becomes the featured image when the post has none.
+Each film or show becomes one term in the Watched titles taxonomy. Season and episode are stored as post meta. The poster is saved to your media library once per title and becomes the featured image when the post has none and carries no image, gallery or video of its own.
 
 The Watched block shows the poster, the title, the year and the episode in templates and Query Loops.
 

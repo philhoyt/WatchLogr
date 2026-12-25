@@ -41,7 +41,7 @@ The post gets:
 
 - a term in the **Watched titles** taxonomy (`watchlogr_title`), one per film or show, with an archive at `/watched/{title}-{type}-{tmdb-id}/`;
 - post meta `watchlogr_season`, `watchlogr_episode` and `watchlogr_episode_name` when you picked them;
-- the poster as featured image, unless the post already has one (a photo post keeps its photo);
+- the poster as featured image, unless the post already has one or carries its own image, gallery or video (a QuickPostr photo post keeps its photo and gets no poster on top);
 - a generated title such as "Watched Severance S1E3" or "Watched Star Wars (1977)", unless you typed a title.
 
 The browser sends only the TMDB type and ID, the season and the episode. The server fetches the name, year, poster and episode name from TMDB itself and checks that the season and episode exist. If any check fails the post is still published, but no term, meta or poster is written.
@@ -56,6 +56,7 @@ Block settings: show or hide the poster, the poster's image size, and an optiona
 
 | Filter | Default | Purpose |
 |---|---|---|
+| `watchlogr_set_featured_image` | See above | Whether the poster becomes the featured image of a post. |
 | `watchlogr_poster_size` | `w500` | TMDB poster size to save: `w92`, `w154`, `w185`, `w342`, `w500`, `w780` or `original`. |
 | `watchlogr_poster_max_bytes` | 5 MB | Largest poster file kept. |
 | `watchlogr_tmdb_language` | Site locale | Language TMDB answers in, for example `de-DE`. |

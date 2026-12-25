@@ -79,6 +79,39 @@ class Test_Poster extends WatchLogr_TestCase {
 		$this->assertGreaterThan( 0, Poster::attachment_of( $this->term_id ), 'The poster is still saved for the title.' );
 	}
 
+	/**
+	 * @dataProvider own_media
+	 */
+	public function test_a_post_with_its_own_media_in_the_content_gets_no_featured_poster( string $content ): void {
+		// How QuickPostr builds a photo post: blocks in the content, no featured image.
+		$post = $this->new_post( array( 'post_content' => $content ) );
+
+		Poster::ensure( $this->term_id, self::FILM, $post->ID );
+
+		$this->assertFalse( has_post_thumbnail( $post->ID ) );
+		$this->assertGreaterThan( 0, Poster::attachment_of( $this->term_id ), 'The poster is still saved for the title.' );
+	}
+
+	public function own_media(): array {
+		return array(
+			'one photo' => array( '<!-- wp:image {"id":30} --><figure class="wp-block-image"><img src="x.jpg" alt=""/></figure><!-- /wp:image -->' ),
+			'gallery'   => array( '<!-- wp:gallery --><figure class="wp-block-gallery"><!-- wp:image --><figure class="wp-block-image"><img src="x.jpg" alt=""/></figure><!-- /wp:image --></figure><!-- /wp:gallery -->' ),
+			'video'     => array( '<!-- wp:video --><figure class="wp-block-video"><video src="x.mp4"></video></figure><!-- /wp:video -->' ),
+		);
+	}
+
+	public function test_text_alone_still_gets_the_poster_and_the_filter_can_overrule(): void {
+		$text = $this->new_post( array( 'post_content' => '<!-- wp:paragraph --><p>Loved it.</p><!-- /wp:paragraph -->' ) );
+		Poster::ensure( $this->term_id, self::FILM, $text->ID );
+		$this->assertTrue( has_post_thumbnail( $text->ID ) );
+
+		add_filter( 'watchlogr_set_featured_image', '__return_false' );
+		$none = $this->new_post();
+		Poster::ensure( $this->term_id, self::FILM, $none->ID );
+		remove_all_filters( 'watchlogr_set_featured_image' );
+		$this->assertFalse( has_post_thumbnail( $none->ID ) );
+	}
+
 	public function test_a_failed_download_leaves_no_poster_and_the_next_log_retries(): void {
 		$post                               = $this->new_post();
 		$image                              = $this->images['/t/p/w500/star.jpg'];
