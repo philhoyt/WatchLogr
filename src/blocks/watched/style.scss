@@ -1,0 +1,185 @@
+/**
+ * One stylesheet for the Watched block and the composer's chip and tray.
+ */
+
+/* Block */
+.wp-block-watchlogr-watched {
+	display: flex;
+	gap: 1em;
+	align-items: flex-start;
+}
+
+.wp-block-watchlogr-watched__poster {
+	flex: 0 0 auto;
+	max-width: 40%;
+}
+
+.wp-block-watchlogr-watched__poster--sample {
+	width: 5em;
+	aspect-ratio: 2 / 3;
+	background: currentcolor;
+	opacity: 0.15;
+	border-radius: 4px;
+}
+
+.wp-block-watchlogr-watched__image {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: 4px;
+}
+
+.wp-block-watchlogr-watched__body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.wp-block-watchlogr-watched__title,
+.wp-block-watchlogr-watched__episode,
+.wp-block-watchlogr-watched__credit {
+	margin: 0 0 0.25em;
+}
+
+.wp-block-watchlogr-watched__title {
+	font-weight: 600;
+}
+
+.wp-block-watchlogr-watched__year {
+	font-weight: 400;
+}
+
+.wp-block-watchlogr-watched__credit {
+	margin-top: 0.75em;
+	font-size: 0.75em;
+}
+
+/* Composer: search */
+.watchlogr-search__label {
+	display: block;
+	margin-bottom: 0.25em;
+	font-size: 0.875em;
+}
+
+.watchlogr-search__input {
+	box-sizing: border-box;
+	width: 100%;
+}
+
+.watchlogr-search__results {
+	max-height: 18em;
+	margin: 0.5em 0 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.watchlogr-search__result {
+	display: flex;
+	gap: 0.75em;
+	align-items: center;
+	padding: 0.375em;
+	border: 2px solid transparent;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.watchlogr-search__result--active {
+	border-color: currentcolor;
+}
+
+.watchlogr-search__poster,
+.watchlogr-tray__poster {
+	flex: 0 0 auto;
+	width: 46px;
+	height: 69px;
+	object-fit: cover;
+	border-radius: 3px;
+}
+
+.watchlogr-search__poster--none {
+	background: currentcolor;
+	opacity: 0.15;
+}
+
+.watchlogr-search__text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.watchlogr-search__title {
+	font-weight: 600;
+}
+
+.watchlogr-search__type {
+	font-size: 0.875em;
+}
+
+.watchlogr-search__status,
+.watchlogr-episode__status,
+.watchlogr-notice {
+	margin: 0.5em 0 0;
+	font-size: 0.875em;
+}
+
+.watchlogr-search__status:empty,
+.watchlogr-episode__status:empty {
+	display: none;
+}
+
+/* Composer: picked title */
+.watchlogr-picked__title {
+	margin: 0 0 0.5em;
+	font-weight: 600;
+}
+
+.watchlogr-episode {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 0.5em 0.75em;
+	align-items: center;
+	margin-bottom: 0.75em;
+}
+
+.watchlogr-episode select {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.watchlogr-episode__status {
+	grid-column: 1 / -1;
+	margin: 0;
+}
+
+/* Composer: tray card */
+.watchlogr-tray {
+	display: flex;
+	gap: 0.75em;
+	align-items: center;
+	padding: 0.5em;
+	border: 1px solid;
+	border-color: color-mix(in srgb, currentcolor 25%, transparent);
+	border-radius: 6px;
+}
+
+.watchlogr-tray__body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.watchlogr-tray__title,
+.watchlogr-tray__episode {
+	margin: 0;
+}
+
+.watchlogr-tray__title {
+	font-weight: 600;
+}
+
+.watchlogr-tray__episode {
+	font-size: 0.875em;
+}
+
+.watchlogr-tray__remove {
+	flex: 0 0 auto;
+}
