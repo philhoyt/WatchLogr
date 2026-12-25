@@ -88,6 +88,9 @@ class Extension {
 				'save_callback' => array( self::class, 'save' ),
 				'config'        => array( self::class, 'config' ),
 				'standalone'    => true,
+				// The row name under Settings > QuickPostr > Chip Order
+				// (QuickPostr 0.24.0+; older versions ignore it).
+				'label'         => __( 'Watched', 'watchlogr' ),
 			)
 		);
 	}

@@ -259,6 +259,19 @@ class Test_Extension extends WatchLogr_TestCase {
 		$this->assertTrue( $extension['standalone'] );
 	}
 
+	public function test_quickpostr_is_given_the_chip_label(): void {
+		if ( ! function_exists( 'quickpostr_get_extensions' ) ) {
+			$this->markTestSkipped( 'QuickPostr is not loaded.' );
+		}
+
+		$extension = quickpostr_get_extensions()['watched'];
+		if ( ! array_key_exists( 'label', $extension ) ) {
+			$this->markTestSkipped( 'This QuickPostr is older than 0.24.0 and keeps no label.' );
+		}
+
+		$this->assertSame( 'Watched', $extension['label'] );
+	}
+
 	public function test_a_film_posts_with_no_text_through_quickpostr(): void {
 		$response = $this->compose( array( 'type' => 'movie', 'id' => 11 ) );
 
