@@ -1,0 +1,27 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Build output
+/build/
+
+# WordPress environment
+/.wp-env/
+/.quickpostr/
+.wp-env.override.json
+
+# PHPUnit
+.phpunit.result.cache
+/coverage/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Claude Code: machine-specific permissions and local planning notes
+.claude/settings.local.json
+plans/
+
+*.zip
