@@ -58,4 +58,9 @@ Terms, meta and posters stay. Define `WATCHLOGR_REMOVE_DATA` as true in wp-confi
 == Changelog ==
 
 = 0.1.0 =
-* Initial release.
+* Add: Watched chip in the QuickPostr composer. Search TMDB, pick a film or a show, and optionally a season and an episode.
+* Add: Watched titles taxonomy with one term per film or show. Season, episode number and episode name are stored on the post.
+* Add: Posters are saved to the media library once per title and used as featured image when the post has no image, gallery or video of its own.
+* Add: Generated post titles such as "Watched Severance S1E3", on QuickPostr 0.23.0 or later.
+* Add: Watched block for templates and Query Loops, with an optional TMDB credit line.
+* Add: Settings page for the TMDB API Read Access Token, with a connection test.
