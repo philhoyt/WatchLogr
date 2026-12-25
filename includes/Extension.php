@@ -135,7 +135,7 @@ class Extension {
 		return array(
 			'hasToken'    => Settings::has_token(),
 			'canManage'   => $can_manage,
-			'settingsUrl' => $can_manage ? admin_url( 'options-general.php?page=' . Settings::PAGE ) : '',
+			'settingsUrl' => $can_manage ? Settings::url() : '',
 			'posterBase'  => 'https://image.tmdb.org/t/p/' . self::THUMBNAIL_SIZE,
 		);
 	}

@@ -55,6 +55,7 @@ class Settings {
 		add_action( 'admin_menu', array( $this, 'add_page' ) );
 		add_action( 'admin_post_' . self::REMOVE_ACTION, array( $this, 'handle_remove' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( WATCHLOGR_PLUGIN_FILE ), array( $this, 'add_action_link' ) );
 	}
 
 	/**
@@ -166,6 +167,34 @@ class Settings {
 			self::PAGE,
 			array( $this, 'render_page' )
 		);
+	}
+
+	/**
+	 * The URL of the settings page.
+	 *
+	 * @return string
+	 */
+	public static function url(): string {
+		return admin_url( 'options-general.php?page=' . self::PAGE );
+	}
+
+	/**
+	 * Add a Settings link to the plugin's row on the Plugins screen.
+	 *
+	 * @param array<int|string, string> $links The row's action links.
+	 * @return array<int|string, string>
+	 */
+	public function add_action_link( array $links ): array {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return $links;
+		}
+
+		array_unshift(
+			$links,
+			sprintf( '<a href="%s">%s</a>', esc_url( self::url() ), esc_html__( 'Settings', 'watchlogr' ) )
+		);
+
+		return $links;
 	}
 
 	/**

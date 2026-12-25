@@ -97,6 +97,22 @@ class Test_Settings extends WatchLogr_TestCase {
 		$this->assertStringNotContainsString( self::TOKEN, wp_json_encode( $config ) );
 	}
 
+	public function test_the_plugin_row_links_to_the_settings_for_administrators(): void {
+		$settings = new Settings();
+		$settings->register_hooks();
+		$filter = 'plugin_action_links_' . plugin_basename( WATCHLOGR_PLUGIN_FILE );
+		$this->assertNotFalse( has_filter( $filter ) );
+
+		$this->log_in( 'administrator' );
+		$links = $settings->add_action_link( array( 'deactivate' => '<a>Deactivate</a>' ) );
+		$this->assertStringContainsString( 'options-general.php?page=watchlogr', $links[0] );
+		$this->assertStringContainsString( '>Settings</a>', $links[0] );
+		$this->assertCount( 2, $links );
+
+		$this->log_in( 'editor' );
+		$this->assertCount( 1, $settings->add_action_link( array( 'deactivate' => '<a>Deactivate</a>' ) ) );
+	}
+
 	public function test_the_settings_page_is_for_administrators(): void {
 		$this->log_in( 'editor' );
 
